@@ -1,0 +1,17 @@
+{
+  "name": "جنائز القريات",
+  "short_name": "جنائز القريات",
+  "description": "إعداد إعلانات الجنائز في القريات: الأسماء ووقت الصلاة والإقامة والدعاء، نسخ النص أو حفظه كصورة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f3e4",
+  "theme_color": "#14532d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
