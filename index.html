@@ -93,14 +93,16 @@
   }
   .person.show-del .del { display: inline-flex; }
   .field-label { display: block; font-size: 13px; color: var(--app-muted); margin: 0 2px 6px; font-weight: 600; }
-  .name-input, .note-input, .dua-input, .time-input {
+  .name-input, .note-input, .dua-input, .time-input,
+  .date-input, .num-input, .masjid-input {
     width: 100%; background: var(--app-input); color: var(--app-text);
     border: 1px solid var(--app-border); border-radius: 12px;
     padding: 12px 14px; outline: none;
   }
   .name-input { font-size: 19px; font-weight: 600; }
   .note-input { font-size: 15px; margin-top: 10px; }
-  .name-input:focus, .note-input:focus, .dua-input:focus, .time-input:focus {
+  .name-input:focus, .note-input:focus, .dua-input:focus, .time-input:focus,
+  .date-input:focus, .num-input:focus, .masjid-input:focus {
     border-color: var(--app-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-primary) 22%, transparent);
   }
   input::placeholder, textarea::placeholder { color: var(--app-muted); opacity: .75; font-weight: 400; }
@@ -142,6 +144,16 @@
   .time-wrap label { font-size: 15px; font-weight: 700; }
   .time-input { width: auto; font-size: 19px; font-weight: 700; padding: 8px 12px; direction: ltr; text-align: center; }
   .adhan-info { font-size: 13.5px; color: var(--app-muted); margin: 10px 2px 0; line-height: 1.7; }
+  .date-box .field-label { margin-top: 14px; }
+  .date-box .field-label:first-child { margin-top: 0; }
+  .date-input { font-size: 17px; font-weight: 700; padding: 10px 14px; direction: ltr; text-align: center; }
+  .hijri-row { display: flex; align-items: center; gap: 6px; }
+  .num-input { width: 64px; font-size: 18px; font-weight: 700; padding: 10px 6px; direction: ltr; text-align: center; }
+  .num-input.year { width: 92px; }
+  .date-sep { color: var(--app-muted); font-weight: 700; font-size: 16px; }
+  .masjid-input { font-size: 17px; font-weight: 600; padding: 12px 14px; }
+  .masjid-input::placeholder { font-size: 13.5px; }
+  .note-hint { font-size: 12.5px; color: var(--app-muted); margin: 6px 2px 0; line-height: 1.6; }
 
   /* ---------- dua ---------- */
   .dua-input { font-size: 16.5px; line-height: 1.9; resize: vertical; min-height: 104px; }
@@ -171,16 +183,20 @@
     font-size: 27px; font-weight: 700; color: var(--img-primary); line-height: 1.55; margin: 0;
   }
   .card .brand { font-size: 17px; font-weight: 700; color: var(--img-accent); margin: 2px 0 0; }
-  .card .salat-head { font-size: 21.5px; font-weight: 800; color: var(--img-primary); line-height: 1.65; margin: 8px 0 0; overflow-wrap: break-word; }
-  .card .p-name { font-size: 29px; font-weight: 800; line-height: 1.5; color: var(--img-primary); margin: 6px 0 0; overflow-wrap: break-word; }
-  .card .p-note { font-size: 15.5px; color: var(--img-muted); margin: 1px 0 0; line-height: 1.65; overflow-wrap: break-word; }
-  .card .group-line { font-size: 20.5px; line-height: 1.75; margin: 7px 0 0; overflow-wrap: break-word; }
+  .card .salat-head { font-size: 21.5px; font-weight: 800; color: var(--img-primary); line-height: 1.4; margin: 6px 0 0; overflow-wrap: break-word; }
+  .card .p-name { font-size: 29px; font-weight: 800; line-height: 1.35; color: var(--img-primary); margin: 2px 0 0; overflow-wrap: break-word; }
+  .card .p-note { font-size: 15.5px; color: var(--img-muted); margin: 0; line-height: 1.4; overflow-wrap: break-word; }
+  .card .group-line { font-size: 20.5px; line-height: 1.45; margin: 3px 0 0; overflow-wrap: break-word; }
   .card .group-label { font-weight: 800; color: var(--img-accent); }
   .card .group-num { font-weight: 800; color: var(--img-accent); }
   .card .group-name { font-weight: 700; color: var(--img-primary); }
   .card .group-note { font-size: 15px; font-weight: 400; color: var(--img-muted); }
-  .card .prayer-line { font-size: 19.5px; font-weight: 800; color: var(--img-primary); margin: 13px 0 0; line-height: 1.65; }
-  .card .iqama-line { font-size: 17.5px; font-weight: 700; margin: 2px 0 0; }
+  .card .prayer-line { font-size: 19.5px; font-weight: 800; color: var(--img-primary); margin: 8px 0 0; line-height: 1.4; }
+  .card .date-line { font-size: 18.5px; font-weight: 800; color: var(--img-primary); margin: 1px 0 0; line-height: 1.4; }
+  .card .date-sub { font-size: 15px; font-weight: 600; color: var(--img-muted); margin: 0; line-height: 1.4; }
+  .card .masjid-line { font-size: 18px; font-weight: 700; margin: 2px 0 0; line-height: 1.4; overflow-wrap: break-word; }
+  .card .adhan-line { font-size: 17.5px; font-weight: 700; margin: 3px 0 0; line-height: 1.4; }
+  .card .iqama-line { font-size: 17.5px; font-weight: 700; margin: 0; line-height: 1.4; }
   .card .dua { font-size: 16.5px; line-height: 1.95; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--img-accent) 45%, transparent); overflow-wrap: break-word; }
   .card .dua:empty { display: none; }
 
@@ -322,6 +338,24 @@
       <p class="adhan-info" id="adhan-info"></p>
     </div>
 
+    <h2 class="section">التاريخ والجامع</h2>
+    <div class="iqama-box date-box">
+      <label class="field-label" for="greg-date">التاريخ الميلادي</label>
+      <input type="date" class="date-input" id="greg-date" />
+      <label class="field-label">التاريخ الهجري (يوم / شهر / سنة)</label>
+      <div class="hijri-row">
+        <input type="number" class="num-input" id="hijri-day" min="1" max="30" inputmode="numeric" aria-label="اليوم الهجري" />
+        <span class="date-sep">/</span>
+        <input type="number" class="num-input" id="hijri-month" min="1" max="12" inputmode="numeric" aria-label="الشهر الهجري" />
+        <span class="date-sep">/</span>
+        <input type="number" class="num-input year" id="hijri-year" min="1300" max="1600" inputmode="numeric" aria-label="السنة الهجرية" />
+        <span class="date-sep">هـ</span>
+      </div>
+      <label class="field-label" for="masjid">الجامع</label>
+      <input type="text" class="masjid-input" id="masjid" value="جامع الملك فهد بالقريات"
+             placeholder="اتركها فارغة إذا الصلاة خارج القريات" autocomplete="off" />
+    </div>
+
     <h2 class="section">الدعاء</h2>
     <textarea class="dua-input" id="dua" rows="4" aria-label="الدعاء"></textarea>
     <button type="button" class="dua-reset" id="dua-reset" disabled>↺ رجّع الدعاء التلقائي</button>
@@ -423,6 +457,9 @@
     iqamaMinutes: 0,       // minutes since midnight (Al Qurayyat)
     adhanMinutes: 0,
     duaManual: false,
+    greg: riyadhDate(0),   // {y, m, d} — prayer date, starts as today in Al Qurayyat
+    hijri: null,           // {d, m, y} Umm al-Qura; manual edits stay as written
+    masjid: "جامع الملك فهد بالقريات",
     appTheme: loadTheme("janaiz-app-theme"),
     imgTheme: loadTheme("janaiz-img-theme")
   };
@@ -492,6 +529,24 @@
     }).format(new Date()).split("-");
     var dt = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2] + offsetDays));
     return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+  }
+
+  // Umm al-Qura Hijri for a Gregorian date: {d, m, y} as numbers.
+  function hijriFromGreg(g) {
+    var parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", {
+      timeZone: "UTC", day: "numeric", month: "numeric", year: "numeric"
+    }).formatToParts(new Date(Date.UTC(g.y, g.m - 1, g.d, 12)));
+    var out = {};
+    parts.forEach(function (p) {
+      if (p.type === "day") out.d = +p.value;
+      if (p.type === "month") out.m = +p.value;
+      if (p.type === "year") out.y = +p.value;
+    });
+    return out;
+  }
+  var WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  function weekdayName(g) {
+    return WEEKDAYS[new Date(Date.UTC(g.y, g.m - 1, g.d)).getUTCDay()];
   }
 
   function fmt12(minutes) {
@@ -660,8 +715,26 @@
     });
     return g.label + ": " + parts.join("، ");
   }
+  function adhanLine() {
+    return "الأذان الساعة " + toEastern(fmt12(state.adhanMinutes));
+  }
   function iqamaLine() {
-    return "إقامة صلاة " + PRAYERS[state.prayer] + ": " + fmt12(state.iqamaMinutes);
+    return "الإقامة الساعة " + toEastern(fmt12(state.iqamaMinutes));
+  }
+  // «السبت ١٧/٧/١٤٤٨هـ» — months as numbers, Eastern Arabic digits.
+  function hijriLine() {
+    var h = state.hijri, wd = weekdayName(state.greg);
+    if (!h || !h.d || !h.m || !h.y) return wd;
+    return wd + " " + toEastern(h.d) + "/" + toEastern(h.m) + "/" + toEastern(h.y) + "هـ";
+  }
+  // «٢٦/١٢/٢٠٢٦م» — under the Hijri line, smaller, no «الموافق».
+  function gregLine() {
+    var g = state.greg;
+    return toEastern(g.d) + "/" + toEastern(g.m) + "/" + toEastern(g.y) + "م";
+  }
+  function masjidLine() {
+    var v = state.masjid.trim();
+    return v ? "في " + v : "";
   }
 
   /* ================= DOM refs ================= */
@@ -811,6 +884,11 @@
     });
     box.appendChild(noteInput);
 
+    var noteHint = document.createElement("p");
+    noteHint.className = "note-hint";
+    noteHint.textContent = "اتركها فارغة، أو اكتب: والد فلان مثلًا، أو من دولة باكستان";
+    box.appendChild(noteHint);
+
     var typeRow = document.createElement("div");
     typeRow.className = "type-row";
     TYPE_ORDER.forEach(function (key) {
@@ -860,15 +938,15 @@
 
   /* ================= prayer & iqama ================= */
   function recalcIqama() {
-    var dt = riyadhDate(state.dayOffset);
+    var dt = state.greg;
     var times = prayerTimes(dt.y, dt.m, dt.d);
     state.adhanMinutes = Math.round(times[state.prayer] * 60);
     state.iqamaMinutes = state.adhanMinutes + 20;
     iqamaInput.value = fmt24(state.iqamaMinutes);
     adhanInfo.textContent =
       "أذان " + PRAYERS[state.prayer] + " في القريات " +
-      (state.dayOffset === 1 ? "غدًا" : "اليوم") + ": " + fmt12(state.adhanMinutes) +
-      " — والإقامة افتراضيًا بعده بـ20 دقيقة، وتقدر تعدّلها يدويًا.";
+      (state.dayOffset === 1 ? "غدًا" : "اليوم") + ": " + toEastern(fmt12(state.adhanMinutes)) +
+      " — والإقامة افتراضيًا بعده بـ" + toEastern(20) + " دقيقة، وتقدر تعدّلها يدويًا.";
     updateCard();
   }
   function markPrayerButtons() {
@@ -894,8 +972,56 @@
     state.dayOffset = offset;
     $("day-today").classList.toggle("sel", offset === 0);
     $("day-tomorrow").classList.toggle("sel", offset === 1);
+    // The toggle moves both dates together; manual edits made after
+    // switching stay as written until the toggle is used again.
+    state.greg = riyadhDate(offset);
+    state.hijri = hijriFromGreg(state.greg);
+    syncDateInputs();
     recalcIqama();
   }
+
+  /* ================= date & masjid =================
+     Gregorian is a date picker; picking a day refreshes the Hijri
+     (Umm al-Qura). The Hijri fields are plain numbers — a manual edit
+     stays exactly as written (moon-sighting differences) and is never
+     overwritten except by the picker or the today/tomorrow toggle.
+     Inputs are never rebuilt while typing, so the keyboard stays open. */
+  var gregInput = $("greg-date"), masjidInput = $("masjid");
+  var hijriDayInput = $("hijri-day"), hijriMonthInput = $("hijri-month"),
+      hijriYearInput = $("hijri-year");
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function syncDateInputs() {
+    gregInput.value = state.greg.y + "-" + pad2(state.greg.m) + "-" + pad2(state.greg.d);
+    hijriDayInput.value = state.hijri.d;
+    hijriMonthInput.value = state.hijri.m;
+    hijriYearInput.value = state.hijri.y;
+  }
+  gregInput.addEventListener("input", function () {
+    var v = gregInput.value; // "YYYY-MM-DD"
+    if (!v) return;
+    var p = v.split("-");
+    state.greg = { y: +p[0], m: +p[1], d: +p[2] };
+    state.hijri = hijriFromGreg(state.greg);
+    hijriDayInput.value = state.hijri.d;
+    hijriMonthInput.value = state.hijri.m;
+    hijriYearInput.value = state.hijri.y;
+    recalcIqama();
+  });
+  function hijriManual() {
+    state.hijri = {
+      d: parseInt(hijriDayInput.value, 10) || 0,
+      m: parseInt(hijriMonthInput.value, 10) || 0,
+      y: parseInt(hijriYearInput.value, 10) || 0
+    };
+    updateCard();
+  }
+  [hijriDayInput, hijriMonthInput, hijriYearInput].forEach(function (inp) {
+    inp.addEventListener("input", hijriManual);
+  });
+  masjidInput.addEventListener("input", function () {
+    state.masjid = masjidInput.value;
+    updateCard();
+  });
   iqamaInput.addEventListener("input", function () {
     var v = iqamaInput.value; // "HH:MM"
     if (!v) return;
@@ -956,6 +1082,10 @@
       }
     });
     cardInner.appendChild(el("p", "prayer-line", ann.after));
+    cardInner.appendChild(el("p", "date-line", hijriLine()));
+    cardInner.appendChild(el("p", "date-sub", gregLine()));
+    if (masjidLine()) cardInner.appendChild(el("p", "masjid-line", masjidLine()));
+    cardInner.appendChild(el("p", "adhan-line", adhanLine()));
     cardInner.appendChild(el("p", "iqama-line", iqamaLine()));
     cardInner.appendChild(el("p", "dua", duaEl.value.trim()));
   }
@@ -980,7 +1110,9 @@
         lines.push(groupPlain(b));
       }
     });
-    lines.push(ann.after, iqamaLine());
+    lines.push(ann.after, hijriLine(), gregLine());
+    if (masjidLine()) lines.push(masjidLine());
+    lines.push(adhanLine(), iqamaLine());
     if (duaEl.value.trim()) lines.push("", duaEl.value.trim());
     return lines.join("\n");
   }
@@ -1040,17 +1172,21 @@
       add("إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ", 62, "700", SERIF, t.primary, 0, 1.55);
       add("جنائز القريات", 40, "700", SANS, t.accent, 10);
       var ann = buildAnnouncement();
-      add(ann.headline, 50, "800", SANS, t.primary, 20, 1.6);
+      add(ann.headline, 50, "800", SANS, t.primary, 12, 1.4);
       ann.body.forEach(function (b) {
         if (b.kind === "name") {
-          add(b.text, 66, "800", SANS, t.primary, 14, 1.5);
-          if (b.note) add(b.note, 35, "400", SANS, t.muted, 4, 1.6);
+          add(b.text, 66, "800", SANS, t.primary, 4, 1.35);
+          if (b.note) add(b.note, 35, "400", SANS, t.muted, 0, 1.4);
         } else {
-          add(groupPlain(b), 46, "700", SANS, t.primary, 16, 1.65);
+          add(groupPlain(b), 46, "700", SANS, t.primary, 8, 1.45);
         }
       });
-      add(ann.after, 45, "800", SANS, t.primary, 28, 1.6);
-      add(iqamaLine(), 40, "700", SANS, t.text, 6, 1.6);
+      add(ann.after, 45, "800", SANS, t.primary, 18, 1.4);
+      add(hijriLine(), 42, "800", SANS, t.primary, 2, 1.4);
+      add(gregLine(), 34, "600", SANS, t.muted, 0, 1.4);
+      if (masjidLine()) add(masjidLine(), 41, "700", SANS, t.text, 4, 1.4);
+      add(adhanLine(), 40, "700", SANS, t.text, 6, 1.4);
+      add(iqamaLine(), 40, "700", SANS, t.text, 0, 1.4);
       if (duaEl.value.trim()) {
         blocks.push({ divider: true, gap: 32 * scale, lineH: 6 * scale });
         add(duaEl.value.trim(), 37, "400", SANS, t.text, 20, 1.9);
@@ -1214,6 +1350,8 @@
   applyImgTheme();
   markPrayerButtons();
   duaEl.value = autoDua();
+  state.hijri = hijriFromGreg(state.greg);
+  syncDateInputs();
   recalcIqama(); // sets adhan/iqama and renders the card
 })();
 </script>
